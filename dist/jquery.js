@@ -1,5 +1,5 @@
 /*!
- * jQuery JavaScript Library v2.2.5-backpatch-00001
+ * jQuery JavaScript Library v2.2.5-backpatch-00002
  * http://jquery.com/
  *
  * Includes Sizzle.js
@@ -9,7 +9,7 @@
  * Released under the MIT license
  * http://jquery.org/license
  *
- * Date: 2026-12-03T16:16Z
+ * Date: 2026-12-03T18:49Z
  */
 
 (function( global, factory ) {
@@ -65,7 +65,7 @@ var support = {};
 
 
 var
-	version = "2.2.5-backpatch-00001",
+	version = "2.2.5-backpatch-00002",
 
 	// Define a local copy of jQuery
 	jQuery = function( selector, context ) {
@@ -209,8 +209,9 @@ jQuery.extend = jQuery.fn.extend = function() {
 				src = target[ name ];
 				copy = options[ name ];
 
+				// Prevent Object.prototype pollution
 				// Prevent never-ending loop
-				if ( target === copy ) {
+				if ( name === "__proto__" || target === copy ) {
 					continue;
 				}
 
