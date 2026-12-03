@@ -2,7 +2,7 @@
   "name": "jquery",
   "title": "jQuery",
   "description": "JavaScript library for DOM operations",
-  "version": "2.2.5-backpatch-00001",
+  "version": "2.2.5-backpatch-00002",
   "main": "dist/jquery.js",
   "homepage": "http://jquery.com",
   "author": {
