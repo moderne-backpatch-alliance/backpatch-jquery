@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.2.5-backpatch-00003
+release: 2.2.5-backpatch-00004
 baseline: v2.2.4+backpatch.baseline
 fixes:
   - cve: CVE-2015-9251
@@ -26,12 +26,20 @@ fixes:
     basis: adapted
     artifacts:
       - jquery
-    note: "New in this release; upstream's fix 1d61fd94 (first released in 3.5.0), adapted to 2.2.4: 2.2.4 declares the removed rxhtmlTag with a slightly different pattern and without upstream's eslint comments; the change is otherwise upstream's. Behaviour change: jQuery.htmlPrefilter no longer rewrites self-closing tags, so HTML passed to .html(), .append() and friends is parsed as written; markup that relied on the rewrite, such as \"<div/><span/>\", now nests the span inside the div. Write explicit closing tags (\"<div></div><span></span>\"). It closes the advisory: Cross-Site Scripting (XSS) in jquery through jQuery.htmlPrefilter. Upstream's fix has no test of its own; its changes to test/unit only rewrite self-closing tags in 3.x fixtures, need a browser and are not ported. The test that fails before this fix and passes after it is ours: test/node_smoke_tests/html_prefilter_xss.js runs the advisory's case in jsdom."
+    note: "Carried from 2.2.5-backpatch-00003; upstream's fix 1d61fd94 (first released in 3.5.0), adapted to 2.2.4: 2.2.4 declares the removed rxhtmlTag with a slightly different pattern and without upstream's eslint comments; the change is otherwise upstream's. Behaviour change: jQuery.htmlPrefilter no longer rewrites self-closing tags, so HTML passed to .html(), .append() and friends is parsed as written; markup that relied on the rewrite, such as \"<div/><span/>\", now nests the span inside the div. Write explicit closing tags (\"<div></div><span></span>\"). It closes the advisory: Cross-Site Scripting (XSS) in jquery through jQuery.htmlPrefilter. Upstream's fix has no test of its own; its changes to test/unit only rewrite self-closing tags in 3.x fixtures, need a browser and are not ported. The test that fails before this fix and passes after it is ours: test/node_smoke_tests/html_prefilter_xss.js runs the advisory's case in jsdom."
+  - cve: CVE-2020-11023
+    upstream_fix_url: https://github.com/jquery/jquery/commit/966a70909019aa09632c87c0002c522fa4a1e30e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2020-11023
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jquery/compare/1a2103e7bb11~1...ecb7e09a7ee1
+    basis: adapted
+    artifacts:
+      - jquery
+    note: "New in this release; upstream's fix 966a7090 (first released in 3.5.0), adapted to 2.2.4: 2.2.4's wrapMap.js marks the lines it changes \"Support: IE9\" and has no \"use strict\"; the change is otherwise upstream's. jQuery no longer parses <option> and <optgroup> markup inside a <select multiple> wrapper (kept only for IE 9, which drops <option> outside a select), so HTML passed to .html(), .append() and friends is parsed where it is inserted. It closes the advisory: Cross-Site Scripting (XSS) in jquery when passing HTML containing <option> elements to manipulation methods. Upstream's expectations from the fix (test/unit/support.js) are ported but need a browser, so they are not run; the test that fails before this fix and passes after it is ours: test/node_smoke_tests/option_wrap_xss.js runs the advisory's case in jsdom."
 tests:
-  commit: f2e8f9bb0f126f13b85b0e2e054a93e4860f4f93
+  commit: ecb7e09a7ee145b0ab40646dcd6e5bd51f96af02
   command: grunt babel:nodeSmokeTests, then node test/node_smoke_tests/<file>.js for every smoke test in the tested tree with the packed files laid over, one JUnit test per file from its exit status
   runtime: Node.js v10.24.1, npm 6, macOS 27.2 arm64
-  report: jquery-2.2.5-backpatch-00003-tests.zip
-  report_sha256: 2021f17ab6128d5fa6e3f53e6d89bf0012d8475e5a7c64338be5215a3233559c
+  report: jquery-2.2.5-backpatch-00004-tests.zip
+  report_sha256: 4990e3d3d927ea5abe8dd678680f081a9f1ddb8c4c7890d2eedd503742469dfd
   result: pass
-  note: "upstream's Node smoke tests (test/node_smoke_tests/*.js, what grunt test runs at 2.2.4, after grunt babel:nodeSmokeTests) on the tested tree with the packed files laid over, each file run with node at the tested commit: 8 tests, 8 passed, 0 failed, 0 skipped. Upstream's QUnit suite (test/unit/) needs a browser and PHP and is not run; the CVE's proof is our Node test test/node_smoke_tests/cross_domain_script.js. The CVE tests (test/node_smoke_tests/html_prefilter_xss.js), with this release's production lines reverted at the tested commit: 1 tests, 0 passed, 1 failed, 0 skipped; with them: 1 tests, 1 passed, 0 failed, 0 skipped. Built with grunt (build:*:* uglify remove_map_comment dist:*, Node 10.24.1) for the tracked dist/, the package assembled as build/release/dist.js assembles jquery-dist, npm pack --ignore-scripts in a directory named jquery, 100 of npmjs's 109 files for 2.2.4 are identical; the rest are README.md, dist/jquery.js, dist/jquery.min.js, dist/jquery.min.map, package.json, src/ajax.js, src/ajax/script.js, src/core.js, src/manipulation.js. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
+  note: "upstream's Node smoke tests (test/node_smoke_tests/*.js, what grunt test runs at 2.2.4, after grunt babel:nodeSmokeTests) on the tested tree with the packed files laid over, each file run with node at the tested commit: 9 tests, 9 passed, 0 failed, 0 skipped. Upstream's QUnit suite (test/unit/) needs a browser and PHP and is not run; the CVE's proof is our Node test test/node_smoke_tests/cross_domain_script.js. The CVE tests (test/node_smoke_tests/option_wrap_xss.js), with this release's production lines reverted at the tested commit: 1 tests, 0 passed, 1 failed, 0 skipped; with them: 1 tests, 1 passed, 0 failed, 0 skipped. Built with grunt (build:*:* uglify remove_map_comment dist:*, Node 10.24.1) for the tracked dist/, the package assembled as build/release/dist.js assembles jquery-dist, npm pack --ignore-scripts in a directory named jquery, 98 of npmjs's 109 files for 2.2.4 are identical; the rest are README.md, dist/jquery.js, dist/jquery.min.js, dist/jquery.min.map, package.json, src/ajax.js, src/ajax/script.js, src/core.js, src/manipulation.js, src/manipulation/support.js, src/manipulation/wrapMap.js. The archive's file-origins.yaml maps each packaged file to the commit, or names its inputs and build."
